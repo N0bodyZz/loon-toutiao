@@ -1,0 +1,6 @@
+#!name=今日头条广告过滤（候选版）
+#!desc=仅处理明确标记的广告卡片，接口未实机验证。需启用脚本与 MitM。
+[Script]
+http-response ^https:\/\/(?:it\.snssdk\.com|api(?:3|5)?\.toutiaoapi\.com)\/api\/(?:news\/feed\/v\d+|ad\/(?:splash|popup)(?:\/v\d+)?)\/?(?:\?|$) script-path=https://raw.githubusercontent.com/N0bodyZz/loon-toutiao/c32925752bba721e3b4e8da24d92b118c7f06725/toutiao.js, requires-body=true, timeout=5, tag=头条广告过滤
+[MitM]
+hostname = it.snssdk.com, api.toutiaoapi.com, api3.toutiaoapi.com, api5.toutiaoapi.com
